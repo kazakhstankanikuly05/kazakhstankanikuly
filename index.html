@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Календарь школьных каникул — Казахстан</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Segoe UI, Arial;background:linear-gradient(180deg,#e6f4ff,#ffffff);}
+header{background:#1f6fd6;color:white;padding:25px;text-align:center;font-size:24px;font-weight:bold;}
+.container{max-width:900px;margin:auto;padding:30px;}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.15);margin-bottom:20px;}
+h2{margin-top:0;}
+.btn{display:block;margin:40px auto;padding:15px 25px;font-size:18px;background:#1f6fd6;color:white;border:none;border-radius:6px;cursor:pointer;}
+.popup{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:25px;border-radius:8px;box-shadow:0 10px 25px rgba(0,0,0,0.4);text-align:center;}
+.popup button{margin-top:15px;padding:12px 20px;font-size:16px;}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(6px,-6px)}50%{transform:translate(-6px,6px)}75%{transform:translate(6px,6px)}100%{transform:translate(0,0)}}
+</style>
+</head>
+
+<body>
+
+<header>
+Календарь школьных каникул Казахстана
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Учебный год 2025–2026</h2>
+<p><b>Осенние каникулы:</b> 27 октября – 2 ноября</p>
+<p><b>Зимние каникулы:</b> 29 декабря – 7 января</p>
+<p><b>Весенние каникулы:</b> 21 марта – 31 марта</p>
+</div>
+
+<div class="card">
+<h2>Учебный год 2024–2025</h2>
+<p><b>Осенние каникулы:</b> конец октября</p>
+<p><b>Зимние каникулы:</b> конец декабря – начало января</p>
+<p><b>Весенние каникулы:</b> конец марта</p>
+</div>
+
+<button class="btn" onclick="show()">Показать дополнительные сведения</button>
+</div>
+
+<div class="popup" id="popup">
+<h3>Дополнительная функция страницы</h3>
+<p>Нажмите кнопку для демонстрации.</p>
+<button onclick="play()">Запустить</button>
+</div>
+
+<audio id="music" loop autoplay>
+<source src="https://files.catbox.moe/lwj776.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.onload = function() {
+    let audio = document.getElementById("music");
+    audio.volume = 1;
+    audio.play().catch(()=>{}); // ловим ошибки автозапуска
+    document.body.style.animation = "shake 0.2s infinite"; // трясём экран сразу
+};
+
+function show(){
+    document.getElementById("popup").style.display="block";
+}
+
+function play(){
+    let audio=document.getElementById("music");
+    audio.volume=1;
+    audio.play();
+    document.body.style.animation="shake 0.2s infinite";
+}
+</script>
+
+</body>
+</html>
